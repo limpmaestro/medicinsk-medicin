@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-inter: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    background-color: #F9F8F6;
+    color: #1A1A1A;
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: #C5A059;
+    color: #1A1A1A;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-gold text-ink font-medium px-6 py-3 text-sm tracking-wide
+           transition-all duration-200 hover:bg-gold-light active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-ink text-ink font-medium px-6 py-3 text-sm tracking-wide
+           transition-all duration-200 hover:bg-ink hover:text-cream active:scale-95;
+  }
+
+  .evidence-badge {
+    @apply inline-flex items-center gap-1.5 text-xs font-medium tracking-widest uppercase px-2.5 py-1;
+  }
+
+  .evidence-Clinical    { @apply bg-green-50 text-clinical border border-green-200; }
+  .evidence-Traditional { @apply bg-amber-50 text-traditional border border-amber-200; }
+  .evidence-Emerging    { @apply bg-blue-50 text-emerging border border-blue-200; }
+
+  .section-rule {
+    @apply border-t border-border pt-8 mt-8;
+  }
+
+  .product-card {
+    @apply bg-white border border-border hover:border-gold transition-colors duration-200 flex flex-col;
+  }
+}
